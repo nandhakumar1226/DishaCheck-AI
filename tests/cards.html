@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card reader tests · DishaCheck AI</title>
+<style>
+body{max-width:50rem;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#203446}
+h1{font-size:1.5rem}a,strong{color:#096b60}li{padding:6px;border-bottom:1px solid #dae2e0}
+canvas{vertical-align:middle;width:90px;margin-right:1rem;border-radius:4px}
+.fail{color:#a52f1f}
+</style>
+<a href="../index.html">Back to DishaCheck AI</a>
+<h1>Card reader tests</h1>
+<p>These generated samples check the supported layout on this browser. They do not estimate accuracy on field photos.</p>
+<strong id="summary" role="status">Checking generated cards…</strong>
+<ol></ol>
+<script src="../reader.js"></script>
+<script>
+const summary = document.getElementById('summary');
+let passed = 0, total = 0;
+function test(image, title, expectedGate, expectedAction) {
+  const result = Placards.read(image, expectedGate);
+  const ok = result.value === expectedAction;
+  total++;
+  if (ok) passed++;
+  const row = document.createElement('li');
+  row.className = ok ? 'pass' : 'fail';
+  row.append(image, (ok ? 'Pass' : 'Fail') + ' · ' + title);
+  document.querySelector('ol').append(row);
+}
+requestAnimationFrame(() => {
+  for (let id = 1; id <= 5; id++) {
+    for (const [value, label] of Object.entries(Placards.names)) {
+      test(Placards.card(id, value), 'Gate ' + id + ' · ' + label, id, value);
+    }
+  }
+  test(Placards.card(5,'out'), 'Reject a Gate 5 card when checking Gate 4', 4, null);
+  test(document.createElement('canvas'), 'Reject a blank image', 4, null);
+  summary.textContent = passed + ' of ' + total + ' checks passed';
+  if (passed !== total) summary.className = 'fail';
+});
+</script>
+</html>
