@@ -24,6 +24,14 @@
     const marks=[gate.sign,gate.speech].map(x=>compare(gate,x));
     return marks.includes('bad')?'bad':marks.includes('wait')?'wait':'ok';
   }
+  // An unreadable follow-up belongs in the log, but cannot resolve a conflict.
+  function record(gate,key,observation){
+    const state=compare(gate,observation);
+    if (observation.rev===gate.rev && (state!=='wait'||compare(gate,gate[key])!=='bad')) {
+      gate[key]=observation;
+    }
+    return state;
+  }
   function update(gate,order){
     if(!labels[order]||order===gate.order) return false;
     gate.order=order; gate.rev++; return true;
@@ -83,6 +91,6 @@
       return reject('No reliable match. Review the recording or enter a clearer transcript.');
     return {value:ranked[0],why:''};
   }
-  const api={seed,labels,states,compare,status,update,interpret};
+  const api={seed,labels,states,compare,status,update,interpret,record};
   if(typeof module!=='undefined')module.exports=api;else root.Disha=api;
 })(globalThis);
