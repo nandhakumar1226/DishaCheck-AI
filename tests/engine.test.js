@@ -2,6 +2,17 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const d=require('../engine.js');
 test('initial evidence at five gates',()=>assert.deepEqual(d.seed().map(d.status),['ok','ok','wait','bad','ok']));
+test('an inconclusive or outdated recheck cannot clear an active conflict',()=>{
+  const g=d.seed()[3];
+  for(const attempt of [{rev:1,value:null},{rev:0,value:'out'}]){
+    assert.equal(d.record(g,'sign',attempt),'wait');
+    assert.equal(d.status(g),'bad');
+  }
+  d.record(g,'sign',{rev:1,value:'out'});
+  assert.equal(d.status(g),'ok');
+  d.record(g,'sign',{rev:1,value:null});
+  assert.equal(d.status(g),'wait');
+});
 test('current evidence only, conflict outranks missing data',()=>{
   const g=d.seed()[3];g.sign.value='out';assert.equal(d.status(g),'ok');
   d.update(g,'in');assert.equal(d.status(g),'wait');
