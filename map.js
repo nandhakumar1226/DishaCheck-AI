@@ -47,7 +47,7 @@
   terrain.innerHTML=`<svg preserveAspectRatio="none" viewBox="0 0 800 505" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs><clipPath id="water"><path d="${river}"/></clipPath>
   <pattern id="block" width="116" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
-  <rect width="116" height="90" fill="#e9ede9"/><path stroke="#f9faf8" stroke-width="5" d="M0 0H116V90H0ZM68 0V90M0 48H68"/>
+  <rect width="116" height="90" fill="#e9ede9"/><path fill="none" stroke="#f9faf8" stroke-width="5" d="M0 0H116V90H0ZM68 0V90M0 48H68"/>
   <g fill="#dbe3e0"><rect x="9" y="6" rx="2" width="32" height="18"/><rect x="75" y="19" rx="1" width="31" height="56"/><rect x="11" y="54" rx="2" width="49" height="23"/></g>
   </pattern></defs><rect width="800" height="505" fill="url(#block)"/>${buildings}${trees}
   ${draw(lines,'#cedad7',8)}${draw(lines,'#fbfcfa',6)}
