@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c5654">
+<title>DishaCheck AI · Gate verification</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="#086861"/><path d="M9 20 17 28 31 10 16 17 17 22Z" fill="#c4fb9b"/><path d="m9 20 8 8 14-18" stroke="white" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>DishaCheck<span>AI</span></div>
+  <nav><button id="monitor" class="active" data-icon="map">Monitor</button><button id="activity" data-icon="history">Activity log</button></nav>
+  <div class="right"><span class="demo">Simulation</span><button class="guide" id="guide" data-icon="help" aria-label="Demo guide"><span>Demo guide</span></button></div>
+</div></header>
+<main class="wrap">
+  <section id="workspace">
+    <div class="heading"><div><div class="place" data-icon="location">Prayagraj <b>·</b> Magh Mela <b>·</b> Sector 12</div><h1>Gate verification</h1></div>
+    <div class="actions"><button class="btn" id="orders" data-icon="order">Edit route order</button><button class="btn primary" id="new" data-icon="scan">Check instruction</button></div></div>
+    <div class="grid">
+      <section class="mapPanel panel">
+        <div class="panelbar"><h2>Sector map</h2><div class="counts" id="counts"></div></div>
+        <div id="map">
+          <div id="terrain"></div>
+          <div id="pins"></div>
+          <div class="mapTools"><button data-icon="plus" id="plus" aria-label="Zoom in"></button><button data-icon="minus" id="minus" aria-label="Zoom out"></button><button data-icon="center" id="center" aria-label="Reset map"></button></div>
+          <span class="caption">Illustrative map</span>
+        </div>
+      </section>
+      <aside id="inspector" class="panel" aria-label="Selected gate evidence"></aside>
+    </div>
+    <section class="panel list">
+      <div class="panelbar"><h2>Gate overview <span class="qty">5</span></h2>
+      <select id="filter" aria-label="Filter gates"><option value="all">All statuses</option><option value="bad">Conflict</option><option value="wait">Unverified</option><option value="ok">Consistent</option></select></div>
+      <div class="tableWrap"><table><thead><tr><th>Gate</th><th>Route order</th><th>Signboard</th><th>Announcement</th><th>Overall status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </section>
+  <section id="log" hidden>
+    <div class="heading"><div><div class="place">Sector 12 · Local simulation</div><h1>Activity log</h1></div><div class="actions"><button class="btn" data-icon="reset" id="reset">Reset demo</button><button class="btn primary" id="export" data-icon="download">Export JSON</button></div></div>
+    <section class="panel" id="events"></section>
+  </section>
+  <footer>Hack Uttar Pradesh 2026 <span>·</span> Simulated routes and evidence for demonstration only. No live gate connections.</footer>
+</main>
+<dialog aria-labelledby="title"><div class="dlgTop"><h2 id="title"></h2><button data-icon="close" id="close" aria-label="Close dialog"></button></div><div id="dialogBody"></div></dialog>
+<div class="toast" hidden role="status" id="notice"></div>
+<noscript>This demonstration requires JavaScript.</noscript>
+<script src="engine.js"></script><script src="reader.js"></script><script src="map.js"></script><script src="app.js"></script>
+</body>
+</html>
