@@ -2,7 +2,14 @@
 
 **Hack Uttar Pradesh 2026** · Gate verification for large public events
 
-[Open the interactive demo](https://dishacheck-ai.vercel.app/) · [Run the card reader checks](https://dishacheck-ai.vercel.app/tests/cards.html)
+[Open the interactive demo](https://dishacheck-ai.vercel.app/) · 
+[Run the card reader checks](https://dishacheck-ai.vercel.app/tests/cards.html)
+
+## 📑 Project Presentation
+
+[View DishaCheck AI Presentation (PDF)](./DishaCheck_AI_Presentation.pdf)
+
+
 
 At Gate 4 in a simulated Prayagraj Magh Mela sector, a visitor sees an **ENTRY** sign. The loudspeaker says “गेट चार से केवल निकास है।” The control room has designated this gate for **exit only**. Which message needs correction?
 
