@@ -10,7 +10,6 @@
 [View DishaCheck AI Presentation (PDF)](./DishaCheck_AI_Presentation.pdf)
 
 
-
 At Gate 4 in a simulated Prayagraj Magh Mela sector, a visitor sees an **ENTRY** sign. The loudspeaker says “गेट चार से केवल निकास है।” The control room has designated this gate for **exit only**. Which message needs correction?
 
 DishaCheck compares both observations against the current order for that gate. It flags the sign, shows the evidence and asks a human to confirm the follow-up reading. A missing or outdated check is visible as **Unverified**.
